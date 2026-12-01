@@ -7,12 +7,14 @@
 
 > [!IMPORTANT]
 > Features ✨:
-> 1. Automatic Dalvik/ART property tuning for improved app startup and responsiveness.
-> 2. Dynamic thread and heap sizing based on device CPU core count and total RAM.
-> 3. Full and incremental dexopt compilation for installed applications.
-> 4. Priority-based compilation to speed up app performance sooner.
-> 5. Automatic cache cleanup (Dalvik cache, system cache, crash logs) before optimization.
-> 6. Property backup and restore, including full reversal on uninstall.
+> 1. Apps launch faster and feel more responsive, tuned automatically on every boot.
+> 2. Settings adapt to your device's CPU and RAM, so nothing is over- or under-tuned.
+> 3. Installed apps stay compiled for quicker startup, even after installs and updates.
+> 4. Your most-used apps are compiled first, so you feel the speed-up sooner.
+> 5. Stale caches are cleared before optimization, keeping the system clean.
+> 6. Every change is backed up and fully reverted on uninstall, so your device returns to how it was.
+> 7. Optional game list: your games launch faster and run at your screen's refresh rate.
+> 8. Helps keep your device cooler and smoother when gaming while charging, adjusting only when it actually heats up.
 
 > [!TIP]
 > 1. Supports `APatch` `KernelSU` `Magisk` and their forks.
