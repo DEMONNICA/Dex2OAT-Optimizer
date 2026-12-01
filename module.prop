@@ -1,7 +1,7 @@
 id=DEX2OAT
 name=Dex2OAT Optimizer
-version=6.6.6
-versionCode=666
+version=7.0.0
+versionCode=700
 author=@illumi
-description=A lightweight module that automatically tunes Dalvik/ART properties and recompiles your installed apps at boot to help improve app startup and responsiveness.
+description=Automatically tunes Dalvik/ART properties and recompiles installed apps at boot to help improve app startup and responsiveness.
 banner=https://raw.githubusercontent.com/DEMONNICA/Dex2OAT-Optimizer/refs/heads/main/Dex2OAT%20Optimizer.jpg
