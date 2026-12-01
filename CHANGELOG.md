@@ -2,6 +2,33 @@
 > - All significant changes to this project will be documented here.
 ---
 
+> [7.0.0]
+>
+> - Added `gamelist.conf` support in `Dex` (`game_priority_compile`) to force-compile installed listed games, set each game's FPS target from the detected device refresh rate (fallback 60fps), apply `--downscale 0.9` in custom game mode, and opt the games in to the Game Driver (`game_driver_opt_in_apps`, `updatable_driver_production_opt_in_apps`).
+> - Added `reset-games` mode in `Dex`, and automatic game mode reset for listed games in `uninstall.sh`, to revert game mode settings back to device defaults.
+> - Added `charge-mode`, `charge-mode-off` and `charge-mode-auto` modes in `Dex` to temporarily lower the CPU/GPU clock for the active listed game while charging, only when CPU or GPU temperature actually exceeds a safe threshold (read from `thermalservice`). Target clocks are detected dynamically per device and restored afterwards.
+> - Added a periodic background monitor in `service.sh` that calls `charge-mode-auto` every 3 minutes.
+> - Added `optional_system_settings` in `Dex` to conditionally tune `touch_pressure_sensitivity` only on devices where the setting is present, with backup and restore support (including in `uninstall.sh`).
+> - Added `dalvik.vm.heapminfree=2m` in `Dex`, with backup and restore support.
+> - Added `MODE.md` documenting the manual modes, and added `MODE.md` and `gamelist.conf` to the module file list in `customize.sh` so they are extracted and checksum-verified on install.
+> - Added `set_donate_link` in `customize.sh` to insert a `donate=` link into `module.prop` after the banner line, using Sociabuzz when the device timezone is `Asia/Jakarta` and PayPal otherwise.
+> - Added `FinaSU` and `Aster` APatch variant detection in `customize.sh`.
+> - Changed `ReSukiSU` detection to `BakaSU` and `SukiSU Ultra` detection to `SukiSU Nova` (package `com.sukisu.nova`) in `customize.sh`, including the spoofed-app label check.
+> - Changed the `ksud`-based spoofed fallback detection in `customize.sh` to a simplified generic match, removing the separate `VortexSU`/`ReSukiSU` branches.
+> - Changed the RAM label calculation in `device_info` of `customize.sh` to a shared `ram_label` function, removing the separate 2GB, 3GB and 32GB tiers.
+> - Changed the kernel version line in `customize.sh` to add a "✦" decoration.
+> - Changed the devil name list in `print_random_devil_message` in `customize.sh`, replacing `Lucius` with `Baal` and sorting the names alphabetically.
+> - Changed `verify_module_id` in `verify.sh` to also verify the module author (`@illumi`), and to strip carriage returns from `id`, `name` and `author` before comparing.
+> - Changed the `description` in `module.prop` to better reflect what the module actually does.
+> - Changed the APatch detection condition in `detect_root_all` of `customize.sh` to check the `/data/adb/ap` directory before the `APATCH` variable.
+> - Fixed `Dex` overwriting `original_props.txt` on every run, which replaced the original values with already-tuned ones (notably `persist.*` properties) from the second boot onward, so `restore` and `uninstall.sh` could no longer revert them. The backup is now created only once.
+> - Fixed `Dex` logging `dalvik_prop finished` and sending the "System is fully tuned" notification even when `resetprop` was missing and property tuning was skipped.
+> - Fixed `device_capitalized` in `device_info` of `customize.sh` leaking into the global scope by declaring it as `local`.
+> - Removed the CPU architecture (`ARCH_ABI`) display from the Android version line in `customize.sh`.
+> - Removed `FolkLite`, `VortexSU` and `Kokoro Mask` detection from `customize.sh`.
+> - Removed user-facing `echo` status messages from `Dex` (restore, lock and `resetprop` warnings); `log()` entries and exit codes remain.
+---
+
 > [6.6.6]
 >
 > - Added `detect_root_all` in `customize.sh` with comprehensive root detection for all supported variants.
